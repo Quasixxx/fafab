@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="ru" translate="no">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Faberlic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html {
+    font-family: 'Segoe UI', Tahoma;
+}
+
+body { 
+    background: linear-gradient(-45deg, 
+        #8b2630,  
+        #a5202d,
+        #af2230,
+        #9b1e2b,
+        #5e0d15
+    );
+    background-size: 400% 400%;
+    animation: gradientFlow 15s ease infinite;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    position: relative;
+    overflow-x: hidden;
+}
+
+@keyframes gradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+header {
+    height: 65px;
+    width: 100%;
+    background-color: #c51212;
+    display: flex;
+    justify-content: right;
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+}
+
+.main_menu {
+    color: rgb(255, 255, 255);
+    font-size: 26px;
+    margin: 20px;
+    justify-content: right;
+    display: flex;
+}
+
+.main_menu a {
+    color: rgb(255, 255, 255);
+    text-decoration: none;
+    position: relative;
+}
+
+.main_menu a:hover {
+    color: rgb(255, 255, 255);
+    text-decoration: underline;
+}
+
+h1 {
+    font-size: 70px;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-top: 100px;
+    position: relative;
+}
+
+.header-text {
+    display: flex;
+    width: 65%;
+    height: auto;
+    margin: auto;
+    margin-top: 5px;
+    margin-bottom: 2px;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 15px 15px 15px rgba(253, 253, 253, 0.2);
+    position: relative;
+}
+
+.text {
+    top: 0; 
+    left: 0;
+    padding: 10px; 
+}
+
+.o_kompanii {
+    font-size: 40px;
+    font-family:'Times New Roman', Times, serif;
+    color: #c51212;
+    text-align: center;
+}
+
+.osnovtext {
+    font-size: 20px;
+    font-style: italic;
+    color: rgb(100, 0, 0);
+    line-height: 1.6;
+}
+
+.produk {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 40px;
+    color: #c51212;
+    text-align: center;
+}
+
+.kontakti {
+    width: 100%;
+    height: 100px;
+    background-color: #c51212;
+    text-align: center;
+    justify-content: center;
+    margin-top: 40px;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.text1_kont {
+    color: #ffffff;
+}
+
+.telegram-icon {
+    color: #0088cc;
+    font-size: 30px;
+    margin: 0 15px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.telegram-icon:hover {
+    transform: scale(1.2);
+    color: #ffffff;
+}
+
+.for_cotalog {
+    display: flex;
+    margin: auto;
+    width: 65%;
+    margin-top: 5px;
+    margin-bottom: 2px;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 15px 15px 15px rgba(253, 253, 253, 0.2);
+    position: relative;
+    flex-direction: column;
+}
+
+.for_cotalog h3 {
+    font-size: 40px;
+    font-family:'Times New Roman', Times, serif;
+    color: #c51212;
+    text-align: center;
+}
+
+.prod-cont {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-left: 5px;
+    margin-right: 5px;
+    flex-wrap: wrap;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    position: relative;
+    gap: 15px;
+    width: 300px;
+    height: 300px;
+    color: rgb(100, 0, 0);
+}
+
+.two-columns b {
+    color: #c51212;
+}
+
+.prod {
+    width: 300px;
+    margin-bottom: 20px;
+}
+
+.prod h3 {
+    font-size: 28px;
+    font-family:'Times New Roman', Times, serif;
+    color: #c51212;
+}
+
+.link {
+    font-size: 40px;
+    font-family:'Times New Roman', Times, serif;
+    color: #c51212;
+    text-decoration: none;
+    width: 1200px;
+    text-align: center;
+    justify-content: center;
+}
+
+.link:hover {
+    text-decoration: underline;
+    box-shadow: #8b2630;
+}
+
+.p_s {
+    font-size: 22px;
+    font-family:'Times New Roman', Times, serif;
+    color: rgb(100, 0, 0);
+    text-align: center;
+    text-decoration: none;
+}
+
+.main_cat {
+    display: flex;
+    margin: auto;
+    width: 65%;
+    margin-top: 5px;
+    margin-bottom: 2px;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 15px 15px 15px rgba(253, 253, 253, 0.2);
+    position: relative;
+    flex-direction: column;
+}
+
+.h3 {
+    font-size: 50px;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    margin-top: 30px;
+    position: relative;
+}
+
+.main_cat p {
+    font-size: 22px;
+    font-family:'Times New Roman', Times, serif;
+    color: rgb(100, 0, 0);
+    text-align: center;
+}
+
+.hh3 {
+    font-size: 30px;
+    font-family:'Times New Roman', Times, serif;
+    color: #c51212;
+    text-align: center;
+    text-decoration: none;
+}
+
+.catlink {
+    width: 470px;
+    padding-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    margin: 30px auto;
+    padding: 20px 0;
+}
+
+.catlink1 {
+    width: 400px;
+    padding-top: 20px;
+    margin-left: 30%;
+}
+
+.catlink:hover {
+    transform: scale(1.02);
+}
+
+.hh3:hover {
+    border-radius: 4px;
+    text-decoration: underline;
+}
+
+.registration {
+    width: 65%;
+    height: auto;
+    margin: auto;
+    margin-top: 5px;
+    margin-bottom: 2px;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 15px 15px 15px rgba(253, 253, 253, 0.2);
+    position: relative;
+}
+
+.textbox {
+    font-size: 20px;
+    font-style: italic;
+    color: rgb(100, 0, 0);
+    line-height: 1.6;
+}
+
+.textbox h2 {
+    font-size: 36px;
+    font-style: italic;
+    color: #c51212;
+    line-height: 1.6;
+}
+
+.step_by_step {
+    width: 65%;
+    height: auto;
+    margin: auto;
+    margin-top: 5px;
+    margin-bottom: 2px;
+    justify-content: center;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 15px 15px 15px rgba(253, 253, 253, 0.2);
+    position: relative;
+}
+@media (max-width: 1024px) {
+    h1 {
+        font-size: 50px;
+        margin-top: 80px;
+    }
+    
+    .header-text,
+    .for_cotalog,
+    .main_cat,
+    .registration,
+    .step_by_step {
+        width: 70%;
+    }
+    
+    .o_kompanii,
+    .produk,
+    .for_cotalog h3 {
+        font-size: 34px;
+    }
+    
+    .main_menu {
+        font-size: 22px;
+        margin: 15px;
+    }
+    
+    .link {
+        font-size: 34px;
+        width: 350px;
+        margin-left: 25%;
+    }
+    
+    .catlink,
+    .catlink1 {
+        width: 350px;
+    }
+    
+    .h3 {
+        font-size: 42px;
+    }
+    
+    .textbox h2 {
+        font-size: 32px;
+    }
+}
+@media (max-width: 768px) {
+    h1 {
+        font-size: 40px;
+        margin-top: 70px;
+    }
+    
+    .header-text,
+    .for_cotalog,
+    .main_cat,
+    .registration,
+    .step_by_step {
+        width: 85%;
+        padding: 15px;
+    }
+    
+    .o_kompanii,
+    .produk,
+    .for_cotalog h3 {
+        font-size: 28px;
+    }
+    
+    .main_menu {
+        font-size: 18px;
+        margin: 12px;
+    }
+    
+    header {
+        height: 55px;
+    }
+    
+    .osnovtext,
+    .textbox,
+    .main_cat p,
+    .p_s {
+        font-size: 18px;
+    }
+    
+    .prod-cont {
+        justify-content: center;
+    }
+    
+    .prod {
+        width: 100%;
+        margin-bottom: 30px;
+    }
+    
+    .two-columns {
+        width: 100%;
+        height: auto;
+        overflow-x: visible;
+    }
+    
+    .link {
+        font-size: 28px;
+        width: 100%;
+        margin-left: 0;
+        text-align: center;
+        display: block;
+    }
+    
+    .catlink,
+    .catlink1 {
+        width: 350px;
+        margin-left: 0;
+        padding-top: 15px;
+    }
+    
+    .hh3 {
+        font-size: 26px;
+    }
+    
+    .h3 {
+        font-size: 36px;
+        margin-top: 20px;
+    }
+    
+    .textbox h2 {
+        font-size: 28px;
+    }
+    
+    .telegram-icon {
+        font-size: 26px;
+        margin: 0 10px;
+    }
+}
+@media (max-width: 480px) {
+    h1 {
+        font-size: 32px;
+        margin-top: 60px;
+    }
+    
+    .header-text,
+    .for_cotalog,
+    .main_cat,
+    .registration,
+    .step_by_step {
+        width: 92%;
+        padding: 12px;
+        margin-top: 10px;
+        margin-bottom: 10px;
+    }
+    
+    .o_kompanii,
+    .produk,
+    .for_cotalog h3 {
+        font-size: 24px;
+    }
+    
+    .main_menu {
+        font-size: 16px;
+        margin: 10px;
+        justify-content: center;
+    }
+    
+    header {
+        height: 50px;
+        justify-content: center;
+    }
+    
+    .osnovtext,
+    .textbox,
+    .main_cat p,
+    .p_s {
+        font-size: 16px;
+        line-height: 1.5;
+    }
+    
+    .two-columns {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .prod h3 {
+        font-size: 22px;
+    }
+    
+    .link {
+        font-size: 24px;
+    }
+    
+    .hh3 {
+        font-size: 22px;
+    }
+    
+    .h3 {
+        font-size: 30px;
+    }
+    
+    .textbox h2 {
+        font-size: 24px;
+    }
+    
+    .telegram-icon {
+        font-size: 22px;
+        margin: 0 8px;
+    }
+    
+    .kontakti {
+        height: 80px;
+        margin-top: 30px;
+        flex-direction: column;
+        padding: 10px 0;
+    }
+    
+    .text1_kont {
+        font-size: 14px;
+        margin-bottom: 5px;
+    }
+}
+@media (max-width: 320px) {
+    h1 {
+        font-size: 26px;
+        margin-top: 50px;
+    }
+    
+    .o_kompanii,
+    .produk,
+    .for_cotalog h3 {
+        font-size: 20px;
+    }
+    
+    .main_menu {
+        font-size: 14px;
+        margin: 8px;
+    }
+    
+    .osnovtext,
+    .textbox,
+    .main_cat p,
+    .p_s {
+        font-size: 14px;
+    }
+    
+    .link {
+        font-size: 20px;
+    }
+    
+    .hh3 {
+        font-size: 18px;
+    }
+    
+    .h3 {
+        font-size: 26px;
+    }
+    
+    .textbox h2 {
+        font-size: 20px;
+    }
+    .catlink img
+    {
+        width: 150px;
+        height: 150px;
+    }
+}
+    </style>
+</head>
+<body>
+    <header>
+        <div class="main_menu"><a href="#o_kompanii">О компании</a></div>
+        <div class="main_menu"><a href="#Catalog">Каталог</a></div>
+        <div class="main_menu"><a href="#registration">Регистрация</a></div>
+    </header>  
+    
+    <h1>Faberlic</h1>
+    
+    <div class="header-text" id="o_kompanii">
+        <div class="text">
+            <p class="o_kompanii"><b>О компании</b></p>
+            <p class="osnovtext">Крупная российская компания прямых продаж, которая производит широкий ассортимент товаров, включая уникальную запатентованную кислородную косметику, одежду, товары для дома, парфюмерию, продукты для здоровья и многое другое.</p>
+            <p class="osnovtext">Компания была основана в 1997 году под названием «Русская линия» и переименована в Faberlic в 2001 году для выхода на международные рынки. Название происходит от латинского слова "фабер" (мастер) и славянского "лик".</p>
+            <p class="osnovtext">Faberlic владеет собственным высокотехнологичным производством в Москве и швейной фабрикой (до апреля 2025 года) в Ивановской области. Продукция изготавливается по международным стандартам качества (GMP, ISO 9001).</p>
+            <p class="produk"><b>Ассортимент продукции</b></p>
+            <p class="osnovtext">Основное направление — это уникальная кислородная косметика с комплексом Aquaftem®, который доставляет кислород в глубокие слои кожи. Также представлены декоративная косметика, средства для ухода за кожей и волосами, а также парфюмерия, созданная в сотрудничестве с известными европейскими парфюмерами.</p>
+            <p class="osnovtext">Товары для дома: Включают экологически безопасную косметику для дома (средства для стирки, мытья посуды, уборки), аксессуары для уборки, посуду и текстиль.</p>
+            <p class="osnovtext">В ассортименте есть биологически активные добавки (БАДы), функциональное питание, ортопедические товары и медицинские аппараты «ДЭНАС». </p>
+        </div>
+    </div>
+     <h1>Продукция</h1>
+        <div class="for_cotalog" id="Catalog">
+        <h3>В Faberlic более 1000 наименований товаров</h3>
+        <h3>Вот несколько из них</h3>
+        <div class="prod-cont">
+            <div class="prod">
+                <h3>1. Косметика</h3>
+                <div class="two-columns">
+                <p><b>1.</b>Уходовая косметика для лица</p>
+                <p><b>2.</b>Уходовая косметика для тела</p>
+                <p><b>3.</b>Декоративная косметика</p>
+                <p><b>4.</b>Кисти для макияжа</p>
+                <p><b>5.</b>Парфюмы</p>
+                <p><b>6.</b>Антивозрастная косметика</p>
+                </div>
+            </div>
+             <div class="prod">
+                <h3>2. Уход за волосами</h3>
+                <div class="two-columns">
+                <p><b>1.</b>Шампуни</p>
+                <p><b>2.</b>Кондиционеры</p>
+                <p><b>3.</b>Маски для волос</p>
+                <p><b>4.</b>Масла для волос</p>
+                <p><b>5.</b>Краска для волос</p>
+                <p><b>6.</b>Расчёски</p>
+                </div>
+             </div>
+              <div class="prod">
+                <h3>3. Здоровье и БАДы</h3>
+                <div class="two-columns">
+                <p><b>1.</b>ДЭНАС-аппараты</p>
+                <p><b>2.</b>Пластыри</p>
+                <p><b>3.</b>Ортопедические товары</p>
+                <p><b>4.</b>Биологически активные добавки (БАД)</p>
+                <p><b>5.</b>Витамины</p>
+                <p><b>6.</b>Фиточаи</p>
+                </div>
+              </div>
+              <div class="prod">
+            <h3>4. Гигиена и уход</h3>
+            <div class="two-columns">
+                <p><b>1.</b> Зубные пасты</p>
+                <p><b>2.</b> Зубные щётки</p>
+                <p><b>3.</b> Ополаскиватели для рта</p>
+                <p><b>4.</b> Интимная гигиена</p>
+                <p><b>5.</b> Мыло</p>
+                <p><b>6.</b> Гели для душа</p>
+            </div>
+        </div>
+        <div class="prod">
+            <h3>5. Уход за кожей и телом</h3>
+            <div class="two-columns">
+                <p><b>1.</b> Кремы для рук</p>
+                <p><b>2.</b> Лосьоны для тела</p>
+                <p><b>3.</b> Масла для тела</p>
+                <p><b>4.</b> Скрабы для тела</p>
+                <p><b>5.</b> Антицеллюлитные кремы</p>
+                <p><b>6.</b> Средства для депиляции</p>
+            </div>
+        </div>
+        <div class="prod">
+            <h3>6. Дом и бытовая химия</h3>
+            <div class="two-columns">
+                <p><b>1.</b> Средства бытовой химии</p>
+                <p><b>2.</b> Чистящие средства</p>
+                <p><b>3.</b> Порошки для стирки</p>
+                <p><b>4.</b> Кондиционеры для белья</p>
+                <p><b>5.</b> Средства для мытья посуды</p>
+                <p><b>6.</b> Посуда для приготовления</p>
+            </div>
+        </div>
+        <div class="prod">
+            <h3>7. Бытовая техника</h3>
+            <div class="two-columns">
+                <p><b>1.</b>Блендер</p>
+                <p><b>2.</b>Фен</p>
+                <p><b>3.</b>Выпрямитель для волос</p>
+                <p><b>4.</b>Кофеварка</p>
+                <p><b>5.</b>Утюг</p>
+                <p><b>6.</b>Электрическая зубная щётка</p>
+            </div>
+        </div>
+        <div class="prod">
+            <h3>8. Одежда и аксессуары</h3>
+            <div class="two-columns">
+                <p><b>1.</b> Женская одежда</p>
+                <p><b>2.</b> Мужская одежда</p>
+                <p><b>3.</b> Нижнее бельё</p>
+                <p><b>4.</b> Обувь</p>
+                <p><b>5.</b> Бижутерия</p>
+                <p><b>6.</b> Сумки</p>
+            </div>
+        </div>
+        <div class="prod">
+            <h3>9. Фитнес и питание</h3>
+            <div class="two-columns">
+                <p><b>1.</b>Питательные батончики</p>
+                <p><b>2.</b>Протеины</p>
+                <p><b>3.</b>Супы</p>
+                <p><b>4.</b>Каши</p>
+                <p><b>5.</b>Средства для коррекции фигуры</p>
+                <p><b>6.</b>Солнцезащитные средства</p>
+            </div>
+        </div>
+        </div>
+        <p class="p_s">Faberlic — косметика на основе кислородной технологии с гипоаллергенными формулами.
+            Бренд предлагает уходовую и антивозрастную косметику, парфюмерию, товары для дома, здоровья и фитнеса. 
+            Вся продукция создаётся с акцентом на научные разработки, качество и доступность, помогая сохранять естественную красоту и здоровье.</p>
+        </div>
+
+        <h3 class="h3">Каталог товаров</h3>
+
+        <div class="main_cat">
+            <p>В каждом каталоге много выгодных предложений и новинок</p>
+            <p>Коталог длится 2-3 недели</p>
+            <div class="catlink1">
+                <a href="https://clck.ru/3QURv3" class="hh3">Перейти к текущему каталогу</a>
+            </div>
+            <div class="catlink">
+                <a href="https://clck.ru/3QURv3"><img src="./Catalog.png"></a>
+            </div>
+        </div>
+
+         <h1>Преимущества работать в Faberlic</h1>
+    <div class="registration" id="registration">
+            <div class="textbox">
+                <h2>Создайте свой источник дохода в мире beauty. Старт — бесплатный.</h2>
+                <p>Официальная регистрация в Faberlic — это ваш личный кабинет, доход с первых рекомендаций и карьера, которую вы строите сами.</p>
+            </div>
+            <div class="textbox">
+            <h2>Ваш личный бизнес начинается здесь и сейчас</h2>
+            <p>После бесплатной регистрации вы моментально получаете доступ ко всему, что нужно для первых продаж и дохода.</p>
+            <p>Личный кабинет и доход онлайн<br>
+            Ваша витрина, статистика и финансы — всегда под рукой в браузере или приложении.</p>
+            <p>Работайте где и когда хотите<br>
+            Вы сами строите график. Уделяйте время бизнесу в декрете, между учёбой или параллельно с основной работой.</p>
+            <p>Обучение «с нуля» и поддержка<br>
+            Практические вебинары и помощь куратора. Вам не нужен опыт — научим консультировать и продавать через соцсети.</p>
+            <p>Чёткий план роста<br>
+            Ваш успех измерим. Повышайте процент, получайте бонусы и достигайте новых статусов с понятными условиями.</p>
+        </div>
+    </div>
+    <div class="step_by_step">
+        <div class="textbox">
+            <h2>Этот шанс идеально вам подходит, если вы:</h2>
+            <p>
+            <strong>Мама в декрете</strong>, которая ищет гибкий заработок без ухода от ребёнка.<br>
+            <strong>Студент(ка)</strong>, желающий(ая) финансовой самостоятельности и полезного опыта.<br>
+            <strong>Бьюти-энтузиаст</strong>, готовый(ая) превратить любовь к косметике в профессию.<br>
+            <strong>Активный пользователь соцсетей</strong>, который хочет монетизировать своё умение общаться.<br>
+            <strong>Человек, который хочет своё дело</strong> без вложений и аренды офиса.</p>
+        </div>
+        <div class="textbox">
+            <h2>Первый шаг к вашему делу ничего не стоит</h2>
+            <p>Не откладывайте возможность. Зарегистрируйтесь сейчас и завтра вы сможете сделать свою первую рекомендацию. Самый сложный шаг — это клик по кнопке ниже.</p>
+            <a href="https://clck.ru/3LxvP5" class="link">Зарегистрируйтесь</a>
+        </div>
+    </div>
+        </div>
+    <footer class="kontakti">
+        <a href="https://t.me/Zalina_Avon_Registracia" class="telegram-icon" target="_blank" rel="noopener noreferrer">
+        <i class="fab fa-telegram"></i>
+        </a><p class="text1_kont">Свяжитесь со мной в телеграмме</p>
+    </footer>
+</body>
+</html>
